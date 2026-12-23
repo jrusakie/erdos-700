@@ -1,0 +1,184 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ds}[2]{s_{#1}(#2)}
+\title{A uniform range of smooth cofactors for the\\Erd\H{o}s--Szekeres binomial gcd problem}
+\author{Juan Rusakiewicz Serna}
+\date{23 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a set of primes $p$ of relative density one we show that
+$f(mp)=m$ simultaneously for every $m\ge2$ satisfying
+$\log m\log P(m)\le(\log p)/64$, where $P(m)$ is the largest prime
+factor of $m$. In particular the cofactors with prime factors in any
+fixed finite set can grow as a positive power of $p$. We use
+concentration of individual digit sums, testing all multipliers in
+each base at once. A central binomial coefficient gives an upper
+obstruction for powers of two. This is a partial result on
+Erd\H{o}s problem 700(i).
+\end{abstract}
+
+\section{Statement and scope}
+
+For a composite integer $n$ put
+\[
+ f(n)=\min_{1<k\le n/2}\gcd\left(n,\binom nk\right).
+\]
+Problem 700(i) asks for a characterization of the equality $f(n)=n/P(n)$.
+The original question of Erd\H{o}s and Szekeres \cite{ES} also occurs
+with the largest prime power dividing $n$ in place of $P(n)$. The two
+versions agree for $n=mp$ with $p$ prime and $2\le m<p$. All logarithms
+are natural unless the base is indicated.
+
+\begin{theorem}\label{main}
+Outside a set of $O(X\exp(-\sqrt{\log X}/16))$ primes $p\le X$,
+the equality $f(mp)=m$ holds for every integer $m\ge2$ with
+\begin{equation}\label{range}
+   \log m\,\log P(m)\le \tfrac1{64}\log p .
+\end{equation}
+In particular the set of primes satisfying the simultaneous assertion
+has relative density one.
+\end{theorem}
+
+Yu \cite{Yu} proved the simultaneous assertion for $m\le
+\exp(\sqrt{\log p}/20)$ by counting blocks that force carries.
+Agustin \cite{Ag} gave, among other results, an explicit sufficient
+progression for each fixed cofactor and a classification for $m=6$.
+Condition \eqref{range} includes every $m\le\exp(\sqrt{\log p}/8)$.
+The main change of scale is for smooth cofactors. For each fixed $y\ge2$
+it includes all $m$ with $P(m)\le y$ up to $p^{1/(64\log y)}$, on the
+same set of primes for every $y$.
+
+\section{A deterministic test}
+
+Let $s_q(u)$ denote the sum of the base-$q$ digits of $u$.
+We first give the arithmetic step separately so that the probabilistic
+argument needs only bounds on individual digit sums.
+
+\begin{lemma}\label{test}
+Let $m\ge2$ and let $t$ be a positive integer. Suppose that for each
+prime $q\mid m$ there is an integer $L\ge0$, allowed to depend on $q$,
+such that
+\begin{align}
+  s_q(at)/(q-1)&\ge 5L/14 &&(1\le a<m), \label{lo}\\
+  s_q(mt)/(q-1)+v_q(m)&\le 10L/14 . \label{hi}
+\end{align}
+Then $m\mid\binom{mt}{jt}$ for every $1\le j<m$.
+If $t=p$ is a prime greater than $m$, then $f(mp)=m$.
+\end{lemma}
+
+\begin{proof}
+The digit form of Legendre's formula gives
+\[
+ v_q\binom{mt}{jt}=
+ \frac{s_q(jt)+s_q((m-j)t)-s_q(mt)}{q-1}\ge v_q(m).
+\]
+For $t=p$ and $p\nmid k$, the identity
+$k\binom{mp}k=mp\binom{mp-1}{k-1}$ gives a gcd at least $p$.
+The remaining indices are multiples of $p$ and give a gcd at least $m$.
+At $k=p$ the binomial is congruent to $m$ modulo $p$ by Lucas's theorem,
+so the gcd equals $m$.
+\end{proof}
+
+\section{Concentration for all multipliers}
+
+Write $T=\sqrt{\log X}$. For each prime $q\le e^{T/8}$ set
+\[
+ L=\lfloor\log_q X\rfloor,\qquad A_q=\exp\left(\frac{T^2}{64\log q}\right).
+\]
+Consider positive integers $t\le X$. For $1\le a\le A_q$, strip off the
+power of $q$ by writing $a=q^b u$ with $q\nmid u$. Call the pair $(q,a)$
+bad for $t$ if the sum of the lowest $L$ digits of $ut$, divided by $q-1$,
+lies outside $[5L/14,9L/14]$.
+
+For a uniform residue $t$ modulo $q^L$, multiplication by $u$ permutes
+the residues. Hence the $L$ digits in question are independent uniform
+digits, including leading zeros. After division by $q-1$ they have mean
+$1/2$ and range $[0,1]$. Hoeffding's inequality \cite{H} bounds the
+exceptional probability by $2\exp(-2L/49)$. Each residue occurs at most
+$2X/q^L$ times up to $X$. Taking a union bound, the number of $t$ bad
+for at least one pair is at most
+\begin{align*}
+ 4X\sum_{q\le e^{T/8}} A_q e^{-2\lfloor\log_q X\rfloor/49}
+ &\le 4e^{2/49} X\exp\left(\frac T8
+   -8\left(\frac{2}{49}-\frac1{64}\right)T\right)\\
+ &\ll X e^{-T/16}.
+\end{align*}
+Here the sum runs over primes. We used $\log q\le T/8$ and
+$8(2/49-1/64)-1/8=15/196>1/16$. No independence between distinct
+multipliers or different bases is needed.
+
+Now take $t$ outside this exceptional set and any $m\ge2$ with
+$\log m\log P(m)\le T^2/64$. Each $q\mid m$ that is prime satisfies
+$\log q\le T/8$ and $m\le A_q$. Stripping powers does not change
+digit sums, so \eqref{lo} follows from the low digits alone.
+For $a=m$, the remaining digits of $ut$ contribute at most
+$\log_q u+2$ after normalization, since $ut\le uX<uq^{L+1}$.
+Consequently
+\[
+ \frac{s_q(mt)}{q-1}+v_q(m)
+ \le \frac{9L}{14}+\log_q m+2
+ \le \frac{10L}{14}
+\]
+for all sufficiently large $X$, uniformly in $q$. Indeed
+$\log_q m\le(\log_q X)/(64\log 2)\le(L+1)/(64\log 2)$ and
+$L\ge8T-1$. This proves \eqref{hi}.
+
+Apply Lemma~\ref{test} to $t=p\le X$ with the smaller bound
+\eqref{range}. It implies $m\le p^{1/(64\log 2)}<p$. The exceptional
+count just proved is $o(X/\log X)$, giving Theorem~\ref{main} by the
+prime number theorem.
+
+\section{A limit on the binary range}
+
+The first failure for a binary cofactor cannot be postponed
+arbitrarily. For each prime $p$ write $a=s_2(p)+1$. If $2^a<p$, then
+\[
+ f(2^a p)\le 2^{a-1}.
+\]
+Indeed the central coefficient has 2-adic valuation $s_2(p)$ by
+Legendre's formula. Modulo $p$ it is congruent to
+$\binom{2^a}{2^{a-1}}$, which is nonzero because $2^a<p$.
+
+Thus for each fixed $\epsilon>0$, for a set of primes of relative
+density one, the least failing cofactor $2^a<p$ exists and lies in
+\[
+ \left(p^{1/(64\log 2)},\ p^{1/2+\epsilon}\right].
+\]
+For the upper bound it suffices to take $0<\epsilon<1/2$. Among
+integers up to $X$, discard those below $X^{1-\delta}$, where
+$\delta=\epsilon/4$. For the others the inequality
+$s_2(p)+1>(1/2+\epsilon)\log_2 p$ requires the sum over
+$\lfloor\log_2 X\rfloor+1$ binary digits to exceed its uniform mean
+by at least $(\epsilon/2)\log_2 X$ for large $X$. Hoeffding's
+inequality on the full binary range gives $O_\epsilon(X^{1-c_\epsilon})$
+such integers for some $c_\epsilon>0$. Together with the discarded
+integers this is $o(\pi(X))$. The exact first failure and the general
+classification remain open.
+
+\paragraph{Verification and disclosure.}
+The accompanying Lean development checks Lemma~\ref{test}, including
+the minimum over all allowed indices. The concentration bounds,
+density conclusions and binary obstruction are written arguments.
+OpenAI Codex (GPT-6) developed the argument and prepared the text,
+formalization and tests under the author's direction. This draft
+awaits independent mathematical review.
+
+\begin{thebibliography}{4}
+\bibitem{ES} P. Erd\H{o}s and G. Szekeres,
+Some number theoretic problems on binomial coefficients,
+\emph{Austral. Math. Soc. Gaz.} 5 (1978), 97--99.
+\bibitem{Yu} Y. Yu, Erd\H{o}s Problem 700(i), equality for a uniform
+range of cofactors, 2026. \href{https://doi.org/10.5281/zenodo.24733426}{Zenodo 24733426}.
+\bibitem{Ag} J. Agustin, A digit classification and equality progressions
+for Erd\H{o}s Problem 700, 2026. \href{https://doi.org/10.5281/zenodo.25105217}{Zenodo 25105217}.
+\bibitem{H} W. Hoeffding, Probability inequalities for sums of bounded
+random variables, \emph{J. Amer. Statist. Assoc.} 58 (1963), 13--30.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite the research note and identify the revision used."
+title: "A uniform range of smooth cofactors for the Erdős–Szekeres binomial gcd problem"
+type: software
+authors:
+  - family-names: "Rusakiewicz Serna"
+    given-names: "Juan"
+repository-code: "https://github.com/jrusakie/erdos-700"
+date-released: 2026-12-23
